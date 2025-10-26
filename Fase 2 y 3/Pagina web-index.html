@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cervecería Hondureña - Proyecto Comercio Digital</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(#f9d77e, #fff4f4);
+  overflow-x: hidden;
+}
+
+/* Burbujas animadas */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(255,255,255,0.6);
+  animation: rise 8s infinite;
+}
+@keyframes rise {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0.7; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+header {
+  text-align: center;
+  padding: 80px 20px;
+  background-color: #b70e0e;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+header img {
+  width: 120px;
+  position: absolute;
+  top: 10px;
+  left: 20px;
+}
+header h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+}
+header p {
+  font-size: 1.2em;
+}
+
+nav {
+  background-color: #111;
+  text-align: center;
+  padding: 10px 0;
+}
+nav a {
+  color: white;
+  margin: 0 20px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+nav a:hover { color: #ffd700; }
+
+.section { padding: 60px 20px; text-align: center; }
+h2 { color: #b70e0e; margin-bottom: 40px; }
+
+/* Sección de información de la empresa */
+#empresa p { max-width: 700px; margin: 10px auto; font-size: 1em; }
+
+/* Productos con colores */
+.productos { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.producto { position: relative; width: 180px; text-align: center; border-radius: 15px; overflow: hidden; transition: transform 0.3s; }
+.producto img { width: 100%; border-radius: 12px; transition: transform 0.3s, box-shadow 0.3s; }
+.producto:hover img { transform: scale(1.1); box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+
+/* Fondos por producto */
+.producto.salva {background: #f5d06b;}
+.producto.coca {background: #e41e26;}
+.producto.fanta {background: #ff7f00;}
+.producto.sprite {background: #4caf50;}
+
+.btn-info {
+  display: inline-block;
+  margin-top: 10px;
+  background-color: #e41e26;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.btn-info:hover { transform: scale(1.1); background-color: #ff4040; }
+
+/* Popup */
+.popup {
+  display: none;
+  position: fixed;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  z-index: 1000;
+  width: 320px;
+  text-align: center;
+  transition: top 0.5s ease;
+}
+.popup.show { top: 50%; transform: translate(-50%, -50%); }
+.popup h3 { color: #b70e0e; margin-bottom: 10px; }
+.popup img { width: 100%; border-radius: 12px; margin-bottom: 10px; }
+.popup p { font-size: 0.95em; }
+.close-popup { margin-top: 15px; display: inline-block; background-color: #e41e26; color: white; padding: 8px 20px; border-radius: 20px; cursor: pointer; }
+
+/* Overlay */
+.overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); display:none; z-index:900; }
+
+/* Vendedores scroll y hover */
+.integrantes { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 10px; justify-content: flex-start; }
+.integrantes::-webkit-scrollbar { height: 8px; }
+.integrantes::-webkit-scrollbar-thumb { background-color: #b70e0e; border-radius: 10px; }
+
+.vendedor {
+  flex: 0 0 200px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s, border 0.3s;
+}
+.vendedor:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+  border: 3px solid #ffd700;
+}
+.vendedor img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.vendedor p { margin: 5px 0; }
+
+footer { background-color: #b70e0e; color:white; text-align:center; padding:20px; }
+</style>
+</head>
+<body>
+
+<script>
+const colors = ['rgba(255,255,255,0.5)','rgba(255,255,255,0.7)','rgba(255,255,255,0.6)'];
+for(let i=0;i<30;i++){
+  const bubble=document.createElement('div');
+  bubble.className='bubble';
+  const size=Math.random()*40+10;
+  bubble.style.width=size+'px';
+  bubble.style.height=size+'px';
+  bubble.style.left=Math.random()*100+'vw';
+  bubble.style.animationDuration=(5+Math.random()*5)+'s';
+  bubble.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+  document.body.appendChild(bubble);
+}
+function openPopup(title,img,desc){
+  document.getElementById('popup-title').innerText=title;
+  document.getElementById('popup-img').src=img;
+  document.getElementById('popup-desc').innerText=desc;
+  document.getElementById('popup').classList.add('show');
+  document.getElementById('overlay').style.display='block';
+}
+function closePopup(){
+  document.getElementById('popup').classList.remove('show');
+  document.getElementById('overlay').style.display='none';
+}
+</script>
+
+<header>
+  <img src="ucenm_logo.png" alt="UCENM">
+  <h1>🍻 Cervecería Hondureña 🍺</h1>
+  <p>Soñar en grande para crear un futuro con más motivos para brindar</p>
+</header>
+
+<nav>
+  <a href="#empresa">Empresa</a>
+  <a href="#productos">Productos</a>
+  <a href="#publicidad">Publicidad</a>
+  <a href="#equipo">Vendedores</a>
+</nav>
+
+<section id="empresa" class="section" style="background:#f0f0f0;">
+  <h2>Sobre Cervecería Hondureña</h2>
+  <p>Cervecería Hondureña es líder en la producción de bebidas en Honduras, incluyendo cervezas como Salva Vida e Imperial, refrescos, tés y energizantes. Nuestro compromiso con la calidad y la sostenibilidad nos permite cuidar el medio ambiente, apoyar a emprendedores y ofrecer productos que nuestros consumidores aman.</p>
+  <p>Somos reconocidos como Empresa Socialmente Responsable (ESR) y trabajamos en programas de gestión del agua, acción climática y empaque circular, asegurando un impacto positivo en la sociedad y el medio ambiente.</p>
+</section>
+
+<section id="productos" class="section">
+<h2>Productos Destacados</h2>
+<div class="productos">
+  <div class="producto salva">
+    <img src="salva_vida.jpg" alt="Salva Vida">
+    <div class="btn-info" onclick="openPopup('Salva Vida','salva_vida.jpg','Cerveza icónica de Honduras, refrescante y perfecta para cualquier ocasión.')">Más info</div>
+  </div>
+  <div class="producto coca">
+    <img src="coca_cola.jpg" alt="Coca Cola">
+    <div class="btn-info" onclick="openPopup('Coca Cola','coca_cola.jpg','Refresco líder en Honduras, burbujeante y delicioso.')">Más info</div>
+  </div>
+  <div class="producto fanta">
+    <img src="fanta.jpg" alt="Fanta">
+    <div class="btn-info" onclick="openPopup('Fanta','fanta.jpg','Refresco frutal y colorido, ideal para refrescar tus momentos.')">Más info</div>
+  </div>
+  <div class="producto sprite">
+    <img src="sprite.jpg" alt="Sprite">
+    <div class="btn-info" onclick="openPopup('Sprite','sprite.jpg','Refresco cítrico y ligero, perfecto para cualquier ocasión.')">Más info</div>
+  </div>
+</div>
+</section>
+
+<section id="publicidad" class="section" style="background:#fff4f4;">
+<h2>Publicidad</h2>
+<p>“Disfruta la vida con sabor hondureño”</p>
+<img src="publicidad.jpg" alt="Publicidad" style="width:70%; border-radius:15px;">
+</section>
+
+<section id="equipo" class="section">
+<h2>Equipo de Vendedores</h2>
+<div class="integrantes">
+  <div class="vendedor"><img src="alba.jpg" alt="Alba"><h3>Alba Yoheli Mejía Licona</h3><p>Vendedor</p><p><strong>123130016</strong></p></div>
+  <div class="vendedor"><img src="alex.jpg" alt="Alex"><h3>Alex Yaneth Tobías Rivera</h3><p>Vendedora</p><p><strong>107240010</strong></p></div>
+  <div class="vendedor"><img src="beilyn.jpg" alt="Beilyn"><h3>Beilyn Mariela Rodas Mejía</h3><p>Vendedora</p><p><strong>123130021</strong></p></div>
+  <div class="vendedor"><img src="lester.jpg" alt="Lester"><h3>Lester Antony de Jesús Sánchez</h3><p>Vendedor</p><p><strong>323350051</strong></p></div>
+  <div class="vendedor"><img src="nataly.jpg" alt="Nataly"><h3>Nataly Vanessa Mejía Reyes</h3><p>Vendedora</p><p><strong>124020001</strong></p></div>
+</div>
+</section>
+
+<div class="overlay" id="overlay"></div>
+<div class="popup" id="popup">
+  <h3 id="popup-title"></h3>
+  <img id="popup-img" src="" alt="">
+  <p id="popup-desc"></p>
+  <div class="close-popup" onclick="closePopup()">Cerrar</div>
+</div>
+
+<footer>
+<p>© 2025 Cervecería Hondureña | Proyecto Comercio Digital y Ventas | UCENM</p>
+</footer>
+
+</body>
+</html>
+
+
